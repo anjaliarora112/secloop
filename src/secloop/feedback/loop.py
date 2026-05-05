@@ -153,7 +153,8 @@ class FeedbackLoopController:
             logger.debug("No handler for action: %s", action)
             return False
 
-        return handler(signal, session)
+        result: bool = handler(signal, session)
+        return result
 
     def _handle_re_analyse(self, signal: FeedbackSignal, session: AnalysisSession) -> bool:
         session.metadata.setdefault("re_analysis_targets", [])

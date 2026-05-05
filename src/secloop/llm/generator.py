@@ -164,7 +164,8 @@ class LLMTestGenerator:
             )
             response.raise_for_status()
             data = response.json()
-            return data["choices"][0]["message"]["content"]
+            content: str = data["choices"][0]["message"]["content"]
+            return content
         except Exception as exc:
             logger.warning("LLM API call failed: %s; using template fallback", exc)
             return self._template_fallback(prompt)

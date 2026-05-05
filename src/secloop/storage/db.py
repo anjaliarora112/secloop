@@ -9,14 +9,16 @@ from pathlib import Path
 from typing import Any
 
 from sqlalchemy import Column, Float, Integer, String, Text, create_engine
-from sqlalchemy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 logger = logging.getLogger(__name__)
 
-Base = declarative_base()
+
+class Base(DeclarativeBase):
+    pass
 
 
-class FindingRecord(Base):  # type: ignore[misc]
+class FindingRecord(Base):
     __tablename__ = "findings"
 
     id = Column(String(24), primary_key=True)
@@ -33,7 +35,7 @@ class FindingRecord(Base):  # type: ignore[misc]
     session_id = Column(String(24), index=True)
 
 
-class TriageRecord(Base):  # type: ignore[misc]
+class TriageRecord(Base):
     __tablename__ = "triage_records"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -44,7 +46,7 @@ class TriageRecord(Base):  # type: ignore[misc]
     created_at = Column(Float, default=time.time)
 
 
-class SessionRecord(Base):  # type: ignore[misc]
+class SessionRecord(Base):
     __tablename__ = "sessions"
 
     id = Column(String(24), primary_key=True)
@@ -57,7 +59,7 @@ class SessionRecord(Base):  # type: ignore[misc]
     metadata_json = Column(Text, default="{}")
 
 
-class PatternWeightRecord(Base):  # type: ignore[misc]
+class PatternWeightRecord(Base):
     __tablename__ = "pattern_weights"
 
     pattern_key = Column(String(200), primary_key=True)
@@ -148,7 +150,7 @@ class SecLoopDB:
     def get_pattern_weights(self) -> dict[str, float]:
         with self._session_factory() as session:
             records = session.query(PatternWeightRecord).all()
-            return {r.pattern_key: r.weight for r in records}
+            return {str(r.pattern_key): float(r.weight) for r in records}
 
     def save_pattern_weight(
         self, pattern_key: str, weight: float, tp: int = 0, fp: int = 0

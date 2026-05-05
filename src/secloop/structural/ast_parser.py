@@ -71,7 +71,7 @@ class TreeSitterParser:
             return cls._fallback_parse(source, language)
 
         try:
-            from tree_sitter import Language, Parser  # type: ignore[import-untyped]
+            from tree_sitter import Language, Parser
 
             lang_obj = Language(lang_mod.language())
             parser = Parser(lang_obj)

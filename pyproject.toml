@@ -82,7 +82,6 @@ plugins = ["pydantic.mypy"]
 module = [
     "tree_sitter.*",
     "xxhash.*",
-    "aiosqlite.*",
 ]
 ignore_missing_imports = true
 

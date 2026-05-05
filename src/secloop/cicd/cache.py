@@ -52,7 +52,8 @@ class AnalysisCache:
                     self._stats["misses"] += 1
                     return None
                 self._stats["hits"] += 1
-                return data
+                result: dict[str, Any] = data
+                return result
             except (json.JSONDecodeError, OSError):
                 self._stats["misses"] += 1
                 return None

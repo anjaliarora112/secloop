@@ -5,12 +5,16 @@ from __future__ import annotations
 import logging
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import click
 from rich.console import Console
 from rich.table import Table
 
 from secloop.config import AnalysisDepth, FeedbackMode, SecLoopConfig
+
+if TYPE_CHECKING:
+    from secloop.core.models import Finding
 
 console = Console()
 
@@ -199,7 +203,7 @@ def findings(db: str, session_id: str | None) -> None:
     db_instance.close()
 
 
-def _display_results(findings_list: list) -> None:
+def _display_results(findings_list: list[Finding]) -> None:
     """Display findings in a rich table."""
     if not findings_list:
         console.print("\n[bold green]No security findings detected[/bold green]")
